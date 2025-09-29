@@ -1,0 +1,257 @@
+<!-- index.html  -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamified Portforlio</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="progress-container" id="progress-container">
+        <div class="progress-bar">
+            <div class="progress-level unlocked" data-level="0">0</div>
+            <div class="progress-level" data-level="1">1</div>
+            <div class="progress-level" data-level="2">2</div>
+            <div class="progress-level" data-level="3">3</div>
+            <div class="progress-level" data-level="4">4</div>
+        </div>
+    </div>
+
+    <!-- Level 0: Landing -->
+    <div class="level active" id="level-0">
+        <div class="level-content">
+            <h1 class="game-title">LOVE PORTFORLIO</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.8;">
+                Enter the digital realm and unlock the secrets of a developer's journey
+            </p>
+            <button class="start-btn" onclick="startGame()">Press Start to Begin</button>
+        </div>
+    </div>
+
+    <!-- Level 1: About Me -->
+    <div class="level" id="level-1">
+        <div class="level-content">
+            <h2 class="level-title">Level 1: About Me</h2>
+            <div class="about-content">
+                <div class="avatar">
+                    <img src="profile.jpg" alt="profile" class="profile-photo">
+                </div>
+                <div class="about-text">
+                    <h3 style="color: #00ff88; margin-bottom: 1rem;">Welcome, Fellow Developer!</h3>
+                    <p>I'm a passionate full-stack developer who loves creating innovative web experiences. With
+                        expertise in modern JavaScript frameworks and a keen eye for user experience design, I transform
+                        ideas into interactive digital realities.</p>
+                    <p style="margin-top: 1rem;">When I'm not coding, you can find me exploring new technologies,
+                        contributing to open-source projects, or designing the next level of gamified web experiences!
+                    </p>
+                    <div style="margin-top: 2rem;">
+                        <strong style="color: #ff6b35;">Ready for the next challenge?</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="challenge">
+                <h3 class="challenge-title">🚀 Auto-Unlock Complete!</h3>
+                <p>You've successfully entered the portfolio realm. The next level awaits!</p>
+                <button class="btn" onclick="unlockLevel(2)" style="margin-top: 1rem;">Continue to Projects →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 2: Projects -->
+    <div class="level" id="level-2">
+        <div class="level-content">
+            <h2 class="level-title">Level 2: Projects</h2>
+            <div class="challenge">
+                <h3 class="challenge-title">🧠 Knowledge Quiz Challenge</h3>
+                <div id="quiz-container">
+                    <div class="quiz-question">
+                        What's my favorite technology stack for modern web development?
+                    </div>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkAnswer(this, false)">PHP + MySQL + jQuery</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, true)">React + Node.js + MongoDB</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, false)">Ruby on Rails +
+                            PostgreSQL</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, false)">Angular + .NET + SQL
+                            Server</button>
+                    </div>
+                    <div id="quiz-result"></div>
+                    <!-- <button class="btn" onclick="unlockLevel(3)" style="margin-left: 1rem;">View Projects</button> -->
+
+                </div>
+            </div>
+
+            <div class="projects-grid" id="projects-content" style="display: none;">
+                <div class="project-card">
+                    <div class="project-image">🎮</div>
+                    <h3 style="color: #00ff88; margin-bottom: 1rem;">GameDev Portfolio</h3>
+                    <p>An interactive gamified portfolio website that challenges users to unlock content through
+                        mini-games and puzzles.</p>
+                    <div style="margin-top: 1rem;">
+                        <strong>Tech:</strong> HTML5, CSS3, Vanilla JavaScript
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">📱</div>
+                    <h3 style="color: #00ff88; margin-bottom: 1rem;">Task Master Pro</h3>
+                    <p>A comprehensive task management application with real-time collaboration and advanced filtering
+                        capabilities.</p>
+                    <div style="margin-top: 1rem;">
+                        <strong>Tech:</strong> React, Firebase, Material-UI
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">🌐</div>
+                    <h3 style="color: #00ff88; margin-bottom: 1rem;">API Gateway</h3>
+                    <p>A scalable microservices API gateway with authentication, rate limiting, and comprehensive
+                        monitoring.</p>
+                    <div style="margin-top: 1rem;">
+                        <strong>Tech:</strong> Node.js, Express, Docker, Redis
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 3: Skills -->
+    <div class="level" id="level-3">
+        <div class="level-content">
+            <h2 class="level-title">Level 3: Skills</h2>
+            <div class="challenge">
+                <h3 class="challenge-title">🎯 Drag & Drop Puzzle</h3>
+                <p>Match each skill with its correct category to unlock this level!</p>
+                <div class="drag-container">
+                    <div class="drag-items">
+                        <div class="drag-item" draggable="true" data-category="frontend">React</div>
+                        <div class="drag-item" draggable="true" data-category="backend">Node.js</div>
+                        <div class="drag-item" draggable="true" data-category="database">MongoDB</div>
+                        <div class="drag-item" draggable="true" data-category="tools">CSS3</div>
+                    </div>
+                    <div class="drop-zones">
+                        <div class="drop-zone" data-category="frontend">
+                            <span>Frontend Technologies</span>
+                        </div>
+                        <div class="drop-zone" data-category="backend">
+                            <span>Backend Technologies</span>
+                        </div>
+                        <div class="drop-zone" data-category="database">
+                            <span>Database Technologies</span>
+                        </div>
+                        <div class="drop-zone" data-category="tools">
+                            <span>Development Tools</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="drag-result"></div>
+            </div>
+
+            <div class="skills-grid" id="skills-content" style="display: none;">
+                <div class="skill-item">
+                    <h3 style="color: #ff6b35;">Frontend</h3>
+                    <div>JavaScript/TypeScript</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                    <div>React/Vue.js</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                    <div>HTML5/CSS3</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <h3 style="color: #ff6b35;">Backend</h3>
+                    <div>Node.js/Express</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                    <div>Python/Django</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%"></div>
+                    </div>
+                    <div>REST/GraphQL APIs</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <h3 style="color: #ff6b35;">Database</h3>
+                    <div>MongoDB</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                    <div>PostgreSQL</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%"></div>
+                    </div>
+                    <div>Redis</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 4: Contact -->
+    <div class="level" id="level-4">
+        <div class="level-content">
+            <h2 class="level-title">Level 4: Contact</h2>
+            <div class="challenge">
+                <h3 class="challenge-title">⌨️ Typing Challenge</h3>
+                <p>Type the following text accurately and quickly to unlock the final level!</p>
+                <div class="typing-text" id="typing-text">
+                    The quick brown fox jumps over the lazy dog. Coding is like magic - you write spells in different
+                    languages to create digital wonders!
+                </div>
+                <textarea class="typing-input" id="typing-input"
+                    placeholder="Start typing the text above..."></textarea>
+                <div class="typing-stats">
+                    <span>Accuracy: <span id="accuracy">0%</span></span>
+                    <span>Speed: <span id="speed">0 WPM</span></span>
+                    <span>Progress: <span id="typing-progress">0%</span></span>
+                </div>
+                <div id="typing-result"></div>
+            </div>
+
+            <div class="contact-form" id="contact-content" style="display: none;">
+                <h3 style="color: #00ff88; text-align: center; margin-bottom: 2rem;">🎉 Quest Complete! Let's Connect
+                </h3>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p><strong>Connect with me:</strong></p>
+                    <p>📧 developer@portfolio-quest.com</p>
+                    <p>💼 linkedin.com/in/portfolio-quest</p>
+                    <p>🐱 github.com/portfolio-quest</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
