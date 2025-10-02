@@ -37,10 +37,13 @@ class GameState {
         document.querySelectorAll('.level').forEach(level => {
             level.classList.remove('active');
         });
+        
         document.getElementById(`level-${levelNum}`).classList.add('active');
         this.currentLevel = levelNum;
         this.updateProgressBar();
+        
         localStorage.setItem('currentLevel', levelNum);
+        
         if (levelNum > 0) {
             document.getElementById('progress-container').style.display = 'block';
         }
@@ -48,29 +51,31 @@ class GameState {
 }
 
 const game = new GameState();
+
+// Initialize game
 window.onload = function() {
     game.updateProgressBar();
     initializeDragAndDrop();
     initializeTypingChallenge();
+    
+    // Redirect to the saved current level on refresh
     if (game.currentLevel !== 0) {
         document.getElementById('level-0').classList.remove('active');
         game.switchToLevel(game.currentLevel); 
     }
 };
 
-// Start Game Function
 function startGame() {
     game.unlockLevel(1);
     game.switchToLevel(1);
 }
 
-// Level Navigation
 function unlockLevel(level) {
     game.unlockLevel(level);
     game.switchToLevel(level);
 }
 
-// Progress bar
+// Progress bar click navigation
 document.querySelectorAll('.progress-level').forEach((level, index) => {
     level.addEventListener('click', () => {
         if (game.unlockedLevels.includes(index)) {
@@ -119,7 +124,6 @@ function resetQuiz() {
     document.getElementById('quiz-result').innerHTML = '';
 }
 
-// showProjects 
 function showProjects() {
     document.getElementById('projects-content').style.display = 'grid';
     document.getElementById('projects-footer').style.display = 'block'; 
@@ -182,10 +186,10 @@ function initializeDragAndDrop() {
     });
 }
 
-// checkDragComplete 
 function checkDragComplete() {
     document.querySelector('.drag-container').style.gridTemplateColumns = '1fr';
     document.querySelector('.drag-items').style.display = 'none';
+
     const result = document.getElementById('drag-result');
     result.innerHTML = `
         <div class="success-message">
@@ -196,9 +200,10 @@ function checkDragComplete() {
     game.challenges.drag = true;
 }
 
-// showSkills 
 function showSkills() {
     document.getElementById('skills-content').style.display = 'grid';
+    
+    // Animate skill bars
     setTimeout(() => {
         const skillBars = document.querySelectorAll('.skill-progress');
         skillBars.forEach(bar => {
@@ -208,15 +213,20 @@ function showSkills() {
                 bar.style.width = width;
             }, 200);
         });
+        
         document.getElementById('skills-footer').style.display = 'block'; 
+
     }, 500);
 }
+
 // Typing Challenge 
 function initializeTypingChallenge() {
     const typingText = document.getElementById('typing-text').textContent.trim();
     const typingInput = document.getElementById('typing-input');
     let startTime = null;
     let isTyping = false;
+    
+    // Disable Cut and Drop 
     typingInput.addEventListener('cut', (e) => e.preventDefault());
     typingInput.addEventListener('drop', (e) => e.preventDefault()); 
 
@@ -265,7 +275,8 @@ function calculateWPM(typed, startTime) {
 
 function completeTypingChallenge(accuracy, speed) {
     const result = document.getElementById('typing-result');
-    if (accuracy >= 90) { 
+    
+    if (accuracy >= 70) { 
         result.innerHTML = `
             <div class="success-message">
                 <strong>⚡ Excellent Typing!</strong><br>
@@ -277,7 +288,7 @@ function completeTypingChallenge(accuracy, speed) {
     } else {
         result.innerHTML = `
             <div style="color: #ff6b35; margin-top: 1rem;">
-                🎯 Good effort! You need 90%+ accuracy to unlock the contact form.<br>
+                🎯 Good effort! You need 70%+ accuracy to unlock the contact form.<br>
                 Current: ${accuracy}% accuracy
                 <button class="btn" onclick="resetTyping()" style="margin-left: 1rem;">Try Again</button>
             </div>
@@ -298,13 +309,16 @@ function showContact() {
     game.switchToLevel(4); 
     document.getElementById('contact-content').style.display = 'block';
 }
+
 // Contact Form Handling 
 document.getElementById('contact-form').addEventListener('submit', (e) => {
     e.preventDefault();
+    
     const formData = new FormData(e.target);
     const name = formData.get('name');
     const email = formData.get('email');
     const message = formData.get('message');
+    
     if (!name || !email || !message) {
         alert('Please fill in all fields!');
         return;
@@ -314,6 +328,7 @@ document.getElementById('contact-form').addEventListener('submit', (e) => {
         alert('Please enter a valid email address!');
         return;
     }
+    
     const button = e.target.querySelector('button');
     const originalText = button.textContent;
     button.textContent = 'Sending...';
@@ -367,100 +382,3 @@ function showGameComplete() {
     `;
     document.body.appendChild(completionMessage);
 }
-
-// Keyboard navigation 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        game.switchToLevel(0);
-    }
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        const nextLevel = Math.min(game.currentLevel + 1, 4);
-        
-        if (game.unlockedLevels.includes(nextLevel)) {
-            game.switchToLevel(nextLevel);
-        } else {
-            alert("🔒 Level " + nextLevel + " is locked! Complete the previous challenges first.");
-        }
-    }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        const prevLevel = Math.max(game.currentLevel - 1, 0);
-        game.switchToLevel(prevLevel);
-    }
-});
-
-// Easter egg: Konami Code
-let konamiCode = [];
-const konamiSequence = [
-    'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
-    'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
-    'KeyB', 'KeyA'
-];
-document.addEventListener('keydown', (e) => {
-    konamiCode.push(e.code);
-    
-    if (konamiCode.length > konamiSequence.length) {
-        konamiCode.shift();
-    }
-    
-    if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
-        game.unlockedLevels = [0, 1, 2, 3, 4];
-        localStorage.setItem('unlockedLevels', JSON.stringify(game.unlockedLevels));
-        game.updateProgressBar();
-        
-        alert('🎮 CHEAT CODE ACTIVATED! All levels unlocked!');
-        konamiCode = [];
-    }
-});
-
-// Particle effect functions
-function createParticle(x, y) {
-    const particle = document.createElement('div');
-    particle.style.cssText = `
-        position: fixed;
-        left: ${x}px;
-        top: ${y}px;
-        width: 4px;
-        height: 4px;
-        background: #00ff88;
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 1001;
-        animation: particleFade 2s ease-out forwards;
-    `;
-    
-    document.body.appendChild(particle);
-    
-    setTimeout(() => {
-        particle.remove();
-    }, 2000);
-}
-
-const particleStyle = document.createElement('style');
-particleStyle.textContent = `
-    @keyframes particleFade {
-        0% {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-        }
-        100% {
-            opacity: 0;
-            transform: scale(0.5) translateY(-50px);
-        }
-    }
-`;
-document.head.appendChild(particleStyle);
-
-document.addEventListener('click', (e) => {
-    if (e.target.classList.contains('btn') || 
-        e.target.classList.contains('quiz-option') ||
-        e.target.classList.contains('start-btn')) {
-        for (let i = 0; i < 5; i++) {
-            setTimeout(() => {
-                createParticle(
-                    e.clientX + (Math.random() - 0.5) * 20,
-                    e.clientY + (Math.random() - 0.5) * 20
-                );
-            }, i * 100);
-        }
-    }
-});
